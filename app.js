@@ -19,7 +19,7 @@
   const sysDark = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches);
   const syncThemeColor = () => {
-    $$('meta[name="theme-color"]').forEach(m => m.setAttribute('content', isDark() ? '#000000' : '#F2F2F7'));
+    $$('meta[name="theme-color"]').forEach(m => m.setAttribute('content', isDark() ? '#000000' : '#F3F5FB'));
   };
   $$('.theme-toggle').forEach(btn =>
     btn.addEventListener('click', () => {
