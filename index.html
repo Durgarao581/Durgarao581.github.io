@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ganga Durgarao Kottapalli — iOS Developer</title>
+  <meta name="description" content="iOS Developer with 5 years of experience building production apps in Swift, SwiftUI and UIKit. Based in Hyderabad, India.">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Durgarao">
+  <meta property="og:title" content="Ganga Durgarao Kottapalli — iOS Developer">
+  <meta property="og:description" content="Swift · SwiftUI · UIKit. 5 years shipping production iOS apps.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></symbol>
+    <symbol id="i-swift" viewBox="0 0 24 24"><path d="M19.5 15.5c1.2-3.6-.4-7.8-4.8-10.5 2.4 2.6 3 5.6 2.2 7.6C13.8 10.6 9 6.5 6 4c2.2 2.6 4 4.8 5.5 6.6C9 9 6 7 4 5.6c3 4 6.6 7.6 9.6 9.4-3 1.6-6.8 1.2-10.1-.8C6 18 10.5 19.7 15 18.5c1.8-.5 3 .3 3.8 1.5.4-1.5.6-3 .7-4.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><path d="M4 7h11m0 0-3-3m3 3-3 3M20 17H9m0 0 3-3m-3 3 3 3"/></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m14 7-9.5 9.5a2.1 2.1 0 0 0 3 3L17 10"/><path d="m12.5 5.5 3-3 6 6-3 3z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+  </defs>
+</svg>
+
+<!-- Desktop navigation -->
+<header class="topnav">
+  <div class="topnav-inner">
+    <a href="#home" class="brand" data-tab="home"><span class="mono">GK</span><span>Ganga Durgarao</span></a>
+    <nav class="toplinks" aria-label="Primary">
+      <a href="#work" data-tab="work">Work</a>
+      <a href="#experience" data-tab="experience">Experience</a>
+      <a href="#skills" data-tab="skills">Skills</a>
+      <a href="#contact" data-tab="contact">Contact</a>
+    </nav>
+    <div class="topnav-actions">
+      <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg class="i"><use href="#i-theme"/></svg></button>
+      <a class="pill" href="assets/Ganga_Durgarao_Kottapalli_Resume.pdf" download>Résumé <svg class="i sm"><use href="#i-down"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile (iOS-style) navigation bar -->
+<div class="mnav" aria-hidden="true">
+  <span class="mnav-title">Profile</span>
+  <button class="icon-btn theme-toggle mnav-btn" aria-label="Toggle dark mode"><svg class="i"><use href="#i-theme"/></svg></button>
+</div>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="screen" data-title="Profile">
+    <p class="eyebrow today"></p>
+    <h1 class="large-title">Profile</h1>
+
+    <div class="hero">
+      <div class="hero-text">
+        <div class="avatar" aria-hidden="true">GK</div>
+        <span class="status reveal"><i></i> Open to new opportunities</span>
+        <h2 class="hero-name reveal">Ganga Durgarao <span>Kottapalli</span></h2>
+        <p class="hero-role reveal">iOS Developer crafting fast, polished apps with <b>Swift</b>, <b>SwiftUI</b> &amp; <b>UIKit</b>.</p>
+        <p class="hero-meta reveal"><svg class="i sm"><use href="#i-pin"/></svg> Hyderabad, India <span class="dotsep"></span> 5 years in iOS</p>
+        <div class="hero-actions reveal">
+          <a class="btn primary" href="#work" data-tab="work">View my work <svg class="i sm"><use href="#i-arrow"/></svg></a>
+          <a class="btn tinted" href="#contact" data-tab="contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="stack"></div>
+        <div class="code-card">
+          <div class="code-bar"><i></i><i></i><i></i><span>Developer.swift</span></div>
+<pre><code><span class="k">struct</span> <span class="t">Developer</span> {
+  <span class="k">let</span> name = <span class="s">"Ganga Durgarao"</span>
+  <span class="k">let</span> stack: [<span class="t">Skill</span>] = [.swiftUI, .uiKit]
+  <span class="k">let</span> yearsShipping = <span class="n">5</span>
+  <span class="k">var</span> openToWork = <span class="k">true</span>
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><b>5</b><span>years building<br>iOS apps</span></div>
+      <div class="stat reveal"><b>2+</b><span>apps live on<br>the App Store</span></div>
+      <div class="stat reveal"><b>3</b><span>production<br>projects shipped</span></div>
+      <div class="stat reveal"><b>MVVM</b><span>&amp; Clean<br>Architecture</span></div>
+    </div>
+
+    <div class="about card reveal">
+      <h3 class="card-title">About</h3>
+      <p>I design, build and ship production-grade iOS apps — from the first requirement to the App Store. I care about clean architecture (MVVM, Clean Architecture), responsive UIs powered by <b>Swift Concurrency</b> and <b>Combine</b>, and code that's easy to test and grow.</p>
+      <p>I own the full release lifecycle: unit testing with XCTest, beta distribution through TestFlight, and releases via App Store Connect — working closely with product, design and backend teams along the way.</p>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="screen" data-title="Work">
+    <p class="eyebrow">Selected projects</p>
+    <h2 class="large-title">Work</h2>
+    <p class="section-lead">Production apps I've architected, built and shipped.</p>
+
+    <div class="projects">
+
+      <!-- 700Credit -->
+      <article class="project reveal" style="--accent:#0A84FF;--accent2:#5E5CE6">
+        <div class="project-visual">
+          <div class="phone">
+            <div class="scr">
+              <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div>
+              <div class="scr-nav"><small>Dealer</small><b>Credit Check</b></div>
+              <div class="scr-card center">
+                <div class="gauge"><div class="gauge-val">742<small>Good</small></div></div>
+                <div class="gauge-scale"><span>300</span><span>850</span></div>
+              </div>
+              <div class="scr-sec">Recent checks</div>
+              <div class="scr-list">
+                <div class="r"><span class="av" style="background:#5E5CE6">AR</span><div><b>A. Rivera</b><small>Soft pull · Today</small></div><em class="g">781</em></div>
+                <div class="r"><span class="av" style="background:#FF9500">MK</span><div><b>M. Khan</b><small>Soft pull · Yesterday</small></div><em class="o">664</em></div>
+                <div class="r"><span class="av" style="background:#30B0C7">JS</span><div><b>J. Silva</b><small>Hard pull · Mon</small></div><em class="g">735</em></div>
+              </div>
+              <div class="scr-btn">Run new check</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="app-head">
+            <div class="app-icon"><span class="txt">700</span></div>
+            <div class="app-name"><h3>700Credit</h3><p>Credit scores for car dealers</p></div>
+            <button class="get" type="button">View</button>
+          </div>
+          <p class="desc">A dealer-focused app for checking and managing customer credit scores. Built on MVVM, blending UIKit (Storyboard/XIB) with SwiftUI, and using async/await and Combine for smooth, responsive data fetching.</p>
+          <ul class="highlights">
+            <li><svg class="i sm"><use href="#i-check"/></svg>MVVM architecture across UIKit and SwiftUI screens</li>
+            <li><svg class="i sm"><use href="#i-check"/></svg>Hybrid UI — Storyboards/XIBs alongside SwiftUI views</li>
+            <li><svg class="i sm"><use href="#i-check"/></svg>async/await + Combine for responsive asynchronous data</li>
+          </ul>
+          <div class="tags"><span>UIKit</span><span>SwiftUI</span><span>Combine</span><span>MVVM</span></div>
+        </div>
+      </article>
+
+      <!-- AutoTrac -->
+      <article class="project reveal" style="--accent:#30D158;--accent2:#30B0C7">
+        <div class="project-visual">
+          <div class="phone">
+            <div class="scr">
+              <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div>
+              <div class="scr-nav"><small>Vehicle</small><b>Service History</b></div>
+              <div class="vin">
+                <small>VIN</small>
+                <b>1HGBH41JXMN109186</b>
+                <div class="vin-foot"><span>2021 · Sedan</span><span class="chip"><svg class="i xs"><use href="#i-link"/></svg>On-chain</span></div>
+              </div>
+              <div class="scr-sec">Timeline</div>
+              <div class="tl">
+                <div class="tl-i"><i></i><div><b>Oil &amp; filter change</b><small>12,400 mi · Mar 2024</small></div><span class="ok"><svg class="i xs"><use href="#i-check"/></svg></span></div>
+                <div class="tl-i"><i></i><div><b>Brake inspection</b><small>18,950 mi · Sep 2024</small></div><span class="ok"><svg class="i xs"><use href="#i-check"/></svg></span></div>
+                <div class="tl-i"><i></i><div><b>Tire rotation</b><small>24,100 mi · Feb 2025</small></div><span class="ok"><svg class="i xs"><use href="#i-check"/></svg></span></div>
+                <div class="tl-i pending"><i></i><div><b>Annual service</b><small>Scheduled</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="app-head">
+            <div class="app-icon"><svg class="i"><use href="#i-wrench"/></svg></div>
+            <div class="app-name"><h3>AutoTrac</h3><p>Vehicle service tracking by VIN</p></div>
+            <button class="get" type="button">View</button>
+          </div>
+          <p class="desc">A vehicle service-tracking app that manages complete service history by VIN. Integrated a blockchain-based backend for tamper-proof storage of service records, enabling transparent retrieval and updates across service cycles.</p>
+          <ul class="highlights">
+            <li><svg class="i sm"><use href="#i-check"/></svg>Full service history organised by VIN</li>
+            <li><svg class="i sm"><use href="#i-check"/></svg>Blockchain-backed, tamper-proof service records</li>
+            <li><svg class="i sm"><use href="#i-check"/></svg>Transparent retrieval and updates across service cycles</li>
+          </ul>
+          <div class="tags"><span>Swift</span><span>UIKit</span><span>MVC</span><span>Blockchain API</span></div>
+        </div>
+      </article>
+
+      <!-- PII Auto -->
+      <article class="project reveal" style="--accent:#FF9F0A;--accent2:#FF375F">
+        <div class="project-visual">
+          <div class="phone">
+            <div class="scr">
+              <div class="sb"><span>9:41</span><span class="sb-r"><i class="sig"></i><i class="bat"></i></span></div>
+              <div class="scr-nav"><small>Before you sell</small><b>Clear My Data</b></div>
+              <div class="ymm"><span>2022</span><span>Make</span><span>Model</span></div>
+              <div class="scr-card">
+                <div class="prog-h"><b>Step 3 of 5</b><small>60%</small></div>
+                <div class="prog"><i style="width:60%"></i></div>
+              </div>
+              <div class="scr-list checks">
+                <div class="r done"><span class="cb"><svg class="i xs"><use href="#i-check"/></svg></span><b>Unpair Bluetooth phones</b></div>
+                <div class="r done"><span class="cb"><svg class="i xs"><use href="#i-check"/></svg></span><b>Delete saved addresses</b></div>
+                <div class="r now"><span class="cb"></span><b>Clear garage door codes</b></div>
+                <div class="r"><span class="cb"></span><b>Remove connected accounts</b></div>
+                <div class="r"><span class="cb"></span><b>Factory reset infotainment</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="app-head">
+            <div class="app-icon"><svg class="i"><use href="#i-shield"/></svg></div>
+            <div class="app-name"><h3>PII Auto</h3><p>Wipe personal data before resale</p></div>
+            <button class="get" type="button">View</button>
+          </div>
+          <p class="desc">An app that guides users to securely remove personal data from vehicle infotainment systems before resale — with precise Year/Make/Model-specific instructions for a reliable, seamless experience.</p>
+          <ul class="highlights">
+            <li><svg class="i sm"><use href="#i-check"/></svg>Year / Make / Model-specific step-by-step guides</li>
+            <li><svg class="i sm"><use href="#i-check"/></svg>Secure removal of personal data from infotainment systems</li>
+            <li><svg class="i sm"><use href="#i-check"/></svg>Simple, reliable flow designed for non-technical users</li>
+          </ul>
+          <div class="tags"><span>Swift</span><span>UIKit</span><span>MVC</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="fineprint">App screens are illustrative recreations, not real customer data.</p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="screen" data-title="Experience">
+    <p class="eyebrow">Where I've worked</p>
+    <h2 class="large-title">Experience</h2>
+    <p class="section-lead">5 years shipping iOS apps in product teams.</p>
+
+    <div class="timeline">
+      <article class="job card reveal">
+        <div class="job-head">
+          <div class="logo" style="--c1:#5E5CE6;--c2:#0A84FF">H</div>
+          <div class="job-title">
+            <h3>Halcyon Technologies</h3>
+            <p>iOS Developer · Hyderabad</p>
+          </div>
+          <span class="dates">Nov 2022 – Jul 2026</span>
+        </div>
+        <ul class="bullets">
+          <li>Architected and shipped customer-facing features in Swift, SwiftUI and UIKit on an MVVM foundation, improving modularity and testability.</li>
+          <li>Engineered reactive, high-performance data layers with REST APIs, Swift Concurrency (async/await) and Combine — reducing UI latency.</li>
+          <li>Partnered with product, design and backend teams to turn business requirements into technical specs and deliver on schedule.</li>
+          <li>Raised code quality through peer reviews, XCTest unit testing and systematic debugging, reducing regression defects.</li>
+          <li>Owned release management and beta distribution across multiple production releases via TestFlight and App Store Connect.</li>
+        </ul>
+        <div class="tags"><span>SwiftUI</span><span>UIKit</span><span>Combine</span><span>async/await</span><span>XCTest</span><span>TestFlight</span></div>
+      </article>
+
+      <article class="job card reveal">
+        <div class="job-head">
+          <div class="logo" style="--c1:#30D158;--c2:#30B0C7">G</div>
+          <div class="job-title">
+            <h3>Gisfy</h3>
+            <p>iOS Developer · Hyderabad</p>
+          </div>
+          <span class="dates">Jun 2021 – Oct 2022</span>
+        </div>
+        <ul class="bullets">
+          <li>Built and maintained production iOS apps in Swift and UIKit following an MVC architecture.</li>
+          <li>Integrated third-party SDKs and RESTful APIs, and implemented Firebase push notifications to boost engagement and retention.</li>
+          <li>Contributed across the full lifecycle — requirements, development, testing and App Store deployment.</li>
+          <li>Diagnosed and fixed performance bottlenecks, improving responsiveness and crash-free stability.</li>
+        </ul>
+        <div class="tags"><span>Swift</span><span>UIKit</span><span>Firebase</span><span>REST</span><span>MVC</span></div>
+      </article>
+    </div>
+
+    <h3 class="group-title">Education</h3>
+    <div class="edu card reveal">
+      <div class="edu-icon"><svg class="i"><use href="#i-cap"/></svg></div>
+      <div class="edu-body">
+        <h3>Master of Computer Applications (MCA)</h3>
+        <p>Sri Y. N. M. College, Andhra University · Narsapuram, Andhra Pradesh</p>
+        <div class="edu-meta"><span>2014 – 2017</span><span>CGPA 8.00 / 10</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="screen" data-title="Skills">
+    <p class="eyebrow">Toolbox</p>
+    <h2 class="large-title">Skills</h2>
+    <p class="section-lead">The frameworks and practices I use every day.</p>
+
+    <div class="skills">
+      <div class="skill card reveal">
+        <div class="skill-head"><span class="sq" style="background:#FF6B2C"><svg class="i"><use href="#i-swift"/></svg></span><h3>Language &amp; UI</h3></div>
+        <div class="chips"><span>Swift</span><span>SwiftUI</span><span>UIKit</span><span>Storyboards / XIB</span></div>
+      </div>
+      <div class="skill card reveal">
+        <div class="skill-head"><span class="sq" style="background:#0A84FF"><svg class="i"><use href="#i-layers"/></svg></span><h3>Frameworks</h3></div>
+        <div class="chips"><span>Combine</span><span>CoreData</span><span>CoreLocation</span><span>CoreBluetooth</span><span>XCTest</span></div>
+      </div>
+      <div class="skill card reveal">
+        <div class="skill-head"><span class="sq" style="background:#5E5CE6"><svg class="i"><use href="#i-work"/></svg></span><h3>Architecture</h3></div>
+        <div class="chips"><span>MVVM</span><span>Clean Architecture</span><span>MVC</span></div>
+      </div>
+      <div class="skill card reveal">
+        <div class="skill-head"><span class="sq" style="background:#BF5AF2"><svg class="i"><use href="#i-flow"/></svg></span><h3>Concurrency</h3></div>
+        <div class="chips"><span>async / await</span><span>Combine</span><span>GCD</span></div>
+      </div>
+      <div class="skill card reveal">
+        <div class="skill-head"><span class="sq" style="background:#30B0C7"><svg class="i"><use href="#i-net"/></svg></span><h3>Networking</h3></div>
+        <div class="chips"><span>REST APIs</span><span>URLSession</span><span>Codable / JSON</span></div>
+      </div>
+      <div class="skill card reveal">
+        <div class="skill-head"><span class="sq" style="background:#30D158"><svg class="i"><use href="#i-hammer"/></svg></span><h3>Tools &amp; DevOps</h3></div>
+        <div class="chips"><span>Xcode</span><span>Git / GitHub</span><span>Azure DevOps</span><span>Firebase</span><span>TestFlight</span><span>App Store Connect</span></div>
+      </div>
+      <div class="skill card reveal wide">
+        <div class="skill-head"><span class="sq" style="background:#FF9F0A"><svg class="i"><use href="#i-star"/></svg></span><h3>Practices</h3></div>
+        <div class="chips"><span>Push Notifications</span><span>Performance Optimization</span><span>Unit Testing</span><span>Code Review</span><span>Agile / Scrum</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="screen" data-title="Contact">
+    <p class="eyebrow">Say hello</p>
+    <h2 class="large-title">Contact</h2>
+
+    <div class="contact-wrap">
+      <div class="cta card reveal">
+        <h3>Let's build something people love to use.</h3>
+        <p>I'm open to iOS developer roles and interesting projects. The fastest way to reach me is email.</p>
+        <div class="cta-actions">
+          <a class="btn primary" href="mailto:gangadurgarao.kottapalli@gmail.com"><svg class="i sm"><use href="#i-mail"/></svg> Email me</a>
+          <button class="btn tinted copy-email" type="button" data-email="gangadurgarao.kottapalli@gmail.com"><svg class="i sm"><use href="#i-copy"/></svg> Copy email</button>
+        </div>
+      </div>
+
+      <div class="list card reveal">
+        <a class="row" href="mailto:gangadurgarao.kottapalli@gmail.com">
+          <span class="sq" style="background:#0A84FF"><svg class="i"><use href="#i-mail"/></svg></span>
+          <span class="row-main"><b>Email</b><small>gangadurgarao.kottapalli@gmail.com</small></span>
+          <svg class="i chev"><use href="#i-chev"/></svg>
+        </a>
+        <a class="row" href="https://www.linkedin.com/in/ganga-durgarao" target="_blank" rel="noopener">
+          <span class="sq" style="background:#0A66C2"><b class="in">in</b></span>
+          <span class="row-main"><b>LinkedIn</b><small>in/ganga-durgarao</small></span>
+          <svg class="i chev"><use href="#i-chev"/></svg>
+        </a>
+        <a class="row" href="assets/Ganga_Durgarao_Kottapalli_Resume.pdf" download>
+          <span class="sq" style="background:#FF453A"><svg class="i"><use href="#i-doc"/></svg></span>
+          <span class="row-main"><b>Résumé</b><small>PDF · Download</small></span>
+          <svg class="i chev"><use href="#i-down"/></svg>
+        </a>
+        <div class="row">
+          <span class="sq" style="background:#30D158"><svg class="i"><use href="#i-pin"/></svg></span>
+          <span class="row-main"><b>Location</b><small>Hyderabad, India</small></span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <p>Designed &amp; built by Ganga Durgarao Kottapalli · © <span class="year">2026</span></p>
+      <p class="tip">Tip: on iPhone, tap Share → <b>Add to Home Screen</b> to open this site like an app.</p>
+    </footer>
+  </section>
+</main>
+
+<!-- Mobile tab bar -->
+<nav class="tabbar" aria-label="Tabs">
+  <a href="#home" data-tab="home" class="tab"><svg class="i"><use href="#i-home"/></svg><span>Profile</span></a>
+  <a href="#work" data-tab="work" class="tab"><svg class="i"><use href="#i-work"/></svg><span>Work</span></a>
+  <a href="#experience" data-tab="experience" class="tab"><svg class="i"><use href="#i-clock"/></svg><span>Experience</span></a>
+  <a href="#skills" data-tab="skills" class="tab"><svg class="i"><use href="#i-bolt"/></svg><span>Skills</span></a>
+  <a href="#contact" data-tab="contact" class="tab"><svg class="i"><use href="#i-mail"/></svg><span>Contact</span></a>
+</nav>
+
+<!-- Bottom sheet (mobile project details) -->
+<div class="sheet-backdrop"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Project details">
+  <div class="sheet-head"><span class="grabber"></span><button class="sheet-done" type="button">Done</button></div>
+  <div class="sheet-body"></div>
+</div>
+
+<!-- HUD toast -->
+<div class="toast" role="status" aria-live="polite"><svg class="i"><use href="#i-check"/></svg><span>Email copied</span></div>
+
+<script src="app.js"></script>
+</body>
+</html>
