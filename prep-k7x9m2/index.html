@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Interview Notes</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #F2F2F7; --bg2: #fff; --label: #0E1424; --label2: rgba(14,20,36,.6);
+      --sep: rgba(14,20,36,.1); --blue: #0A66FF; --bar: rgba(255,255,255,.78);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #000; --bg2: #1C1C1E; --label: #fff; --label2: rgba(235,235,245,.6); --sep: rgba(84,84,88,.55); --blue: #0A84FF; --bar: rgba(22,22,24,.78); }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--bg); color: var(--label); -webkit-font-smoothing: antialiased; }
+    .bar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: 12px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: var(--bar); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: .5px solid var(--sep);
+    }
+    .title { flex: 1; min-width: 0; }
+    .title b { display: block; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .title span { font-size: 13px; color: var(--label2); }
+    .btn { font: inherit; font-size: 15px; font-weight: 600; color: var(--blue); background: none; border: 0; padding: 6px 4px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .btn + .btn { margin-left: 4px; }
+    main { max-width: 900px; margin: 0 auto; padding: 16px 12px calc(40px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+    .page { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.25); position: relative; }
+    .page canvas { display: block; width: 100%; height: 100%; }
+    .page .num { position: absolute; right: 8px; bottom: 6px; font-size: 11px; color: rgba(0,0,0,.35); }
+    #status { text-align: center; color: var(--label2); padding: 60px 20px; font-size: 15px; line-height: 1.5; }
+    #status a { color: var(--blue); font-weight: 600; }
+    .top { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--bar); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--blue); font-size: 20px; box-shadow: 0 4px 16px rgba(0,0,0,.2); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .top.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="title"><b>iOS Developer Interview Mastery</b><span id="pg">Loading…</span></div>
+    <a class="btn" href="guide.pdf" target="_blank" rel="noopener">Open</a>
+    <a class="btn" href="guide.pdf" download="iOS Developer Interview Mastery.pdf">Save</a>
+  </header>
+  <main id="pages"><p id="status">Loading guide…</p></main>
+  <button class="top" aria-label="Back to top">↑</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+  (async () => {
+    const status = document.getElementById('status');
+    const wrap = document.getElementById('pages');
+    const pg = document.getElementById('pg');
+    const fail = () => {
+      status.innerHTML = 'Couldn’t load the reader here.<br><a href="guide.pdf">Open the PDF directly</a>';
+    };
+    if (!window.pdfjsLib) return fail();
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    let pdf;
+    try { pdf = await pdfjsLib.getDocument('guide.pdf').promise; } catch (e) { return fail(); }
+    status.remove();
+    pg.textContent = pdf.numPages + ' pages';
+
+    // Use page 1's shape for placeholders so the scroll height is right before rendering
+    const first = await pdf.getPage(1);
+    const ratio = first.getViewport({ scale: 1 }).height / first.getViewport({ scale: 1 }).width;
+
+    const boxes = [];
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const d = document.createElement('div');
+      d.className = 'page'; d.dataset.n = i;
+      d.style.aspectRatio = (1 / ratio).toFixed(4);
+      d.innerHTML = '<span class="num">' + i + '</span>';
+      wrap.appendChild(d); boxes.push(d);
+    }
+
+    const rendered = new Set();
+    async function render(box) {
+      const n = +box.dataset.n;
+      if (rendered.has(n)) return;
+      rendered.add(n);
+      const page = await pdf.getPage(n);
+      const base = page.getViewport({ scale: 1 });
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const scale = (box.clientWidth / base.width) * dpr;
+      const vp = page.getViewport({ scale });
+      const c = document.createElement('canvas');
+      c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      box.style.aspectRatio = (base.width / base.height).toFixed(4);
+      box.prepend(c);
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    }
+
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && render(e.target)), { rootMargin: '1200px 0px' });
+    boxes.forEach(b => io.observe(b));
+
+    // Current page indicator
+    const top = document.querySelector('.top');
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const mid = innerHeight / 2;
+        const cur = boxes.find(b => { const r = b.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+        if (cur) pg.textContent = 'Page ' + cur.dataset.n + ' of ' + pdf.numPages;
+        top.classList.toggle('show', scrollY > 800);
+        ticking = false;
+      });
+    }, { passive: true });
+    top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  })();
+  </script>
+</body>
+</html>
